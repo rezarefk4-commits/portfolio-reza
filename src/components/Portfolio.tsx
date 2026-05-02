@@ -172,10 +172,19 @@ function Modal({
     : [{ label: 'Main Content', driveUrl: work.driveUrl ?? '' }]
 
   const activeUrl  = items[activeIndex]?.driveUrl ?? ''
-  const isVideo    = work.mediaType === 'video' || (work.mediaType === 'gallery' && isVideoUrl(activeUrl))
-  const isPdf      = work.mediaType === 'pdf'
-  const isImage    = work.mediaType === 'image' || (work.mediaType === 'gallery' && !isVideoUrl(activeUrl) && !isPdf)
-  const isGallery  = work.mediaType === 'gallery'
+
+  // Tentukan tipe render sekali — tidak ada overlap
+  type RenderType = 'video' | 'image' | 'pdf' | 'demo' | 'none'
+  const getRenderType = (): RenderType => {
+    if (work.mediaType === 'demo')    return 'demo'
+    if (!activeUrl)                   return 'none'
+    if (work.mediaType === 'pdf')     return 'pdf'
+    if (work.mediaType === 'video')   return 'video'
+    if (work.mediaType === 'image')   return 'image'
+    if (work.mediaType === 'gallery') return isVideoUrl(activeUrl) ? 'video' : 'image'
+    return 'none'
+  }
+  const renderType = getRenderType()
   const isDemo     = work.mediaType === 'demo'
 
   // Next/Prev ITEM dalam karya
@@ -255,65 +264,38 @@ function Modal({
         {/* ── Media ── */}
         <div className="flex-1 overflow-y-auto">
 
-          {/* VIDEO */}
-          {(isVideo && !isPdf && !isDemo) && activeUrl && (
-            <div style={{ aspectRatio: '16/9', background: '#000', width: '100%' }}>
+          {/* ── MEDIA — satu kondisi, tidak ada double render ── */}
+          {renderType === 'video' && (
+            <div style={{ aspectRatio: '9/16', background: '#000', width: '100%', maxHeight: '70vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <iframe
                 key={activeUrl}
                 src={driveEmbed(activeUrl)}
-                className="w-full h-full"
+                style={{ width: '100%', height: '100%' }}
                 allow="autoplay; fullscreen"
                 allowFullScreen
               />
             </div>
           )}
 
-          {/* IMAGE */}
-          {(isImage && !isPdf && !isDemo && !isVideo) && activeUrl && (
-            <div className="flex items-center justify-center p-4 relative" style={{ background: '#080808', minHeight: '300px' }}>
+          {renderType === 'image' && (
+            <div className="flex items-center justify-center p-4" style={{ background: '#080808', minHeight: '300px' }}>
               <img
                 src={driveDirect(activeUrl)}
-                alt={work.title}
+                alt={items[activeIndex]?.label ?? work.title}
                 className="max-w-full rounded-xl"
                 style={{ maxHeight: '65vh', objectFit: 'contain' }}
+                loading="lazy"
               />
             </div>
           )}
 
-          {/* GALLERY IMAGE */}
-          {isGallery && !isVideoUrl(activeUrl) && activeUrl && (
-            <div className="flex items-center justify-center p-4 relative" style={{ background: '#080808', minHeight: '300px' }}>
-              <img
-                src={driveDirect(activeUrl)}
-                alt={items[activeIndex]?.label}
-                className="max-w-full rounded-xl"
-                style={{ maxHeight: '65vh', objectFit: 'contain' }}
-              />
-            </div>
-          )}
-
-          {/* GALLERY VIDEO */}
-          {isGallery && isVideoUrl(activeUrl) && activeUrl && (
-            <div style={{ aspectRatio: '16/9', background: '#000' }}>
-              <iframe
-                key={activeUrl}
-                src={driveEmbed(activeUrl)}
-                className="w-full h-full"
-                allow="autoplay; fullscreen"
-                allowFullScreen
-              />
-            </div>
-          )}
-
-          {/* PDF */}
-          {isPdf && activeUrl && (
+          {renderType === 'pdf' && (
             <div style={{ height: '65vh' }}>
               <iframe src={driveEmbed(activeUrl)} className="w-full h-full" title={work.title} />
             </div>
           )}
 
-          {/* DEMO */}
-          {isDemo && work.demoUrl && (
+          {renderType === 'demo' && work.demoUrl && (
             <div className="flex flex-col items-center justify-center gap-6 py-16">
               <div className="w-20 h-20 rounded-2xl flex items-center justify-center text-4xl"
                 style={{ background: 'rgba(192,57,43,0.15)', border: '1px solid rgba(192,57,43,0.3)' }}>🔗</div>
@@ -362,7 +344,7 @@ function Modal({
                 </span>
               ))}
             </div>
-            {activeUrl && !isDemo && (
+            {activeUrl && renderType !== 'demo' && (
               <a href={activeUrl} target="_blank" rel="noreferrer"
                 className="inline-flex items-center gap-1 text-xs transition-colors"
                 style={{ color: 'rgba(192,57,43,0.6)' }}
@@ -517,7 +499,7 @@ export default function Portfolio() {
 
   return (
     <>
-      <section id="portfolio" className="py-24 relative z-10">
+      <section id="portfolio" className="py-14 relative z-10">
         <div className="max-w-6xl mx-auto px-6">
           <span ref={titleRef} className="badge mb-6 inline-block">Portfolio</span>
           <h2 className="text-4xl font-bold text-white mb-2 tracking-tight">All Works Gallery</h2>

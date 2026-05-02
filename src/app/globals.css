@@ -36,16 +36,17 @@ body::before {
   position: fixed;
   top: -200px;
   left: -200px;
-  width: 800px;
-  height: 800px;
-  background: radial-gradient(circle, rgba(139, 26, 26, 0.35) 0%, transparent 70%);
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(139, 26, 26, 0.28) 0%, transparent 70%);
   pointer-events: none;
   z-index: 0;
+  will-change: auto;
 }
 
-::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
+::-webkit-scrollbar-thumb { background: var(--red); border-radius: 2px; }
 
 /* --- REUSABLE COMPONENTS --- */
 
@@ -91,12 +92,27 @@ body::before {
   border-color: rgba(255, 255, 255, 0.25);
 }
 
+.btn-hire {
+  @apply px-5 py-2.5 rounded-full font-bold text-sm transition-all duration-200;
+  background: linear-gradient(135deg, rgba(192,57,43,0.9), rgba(160,40,30,0.95));
+  color: white;
+  border: 1px solid rgba(192,57,43,0.6);
+  box-shadow: 0 0 20px rgba(192,57,43,0.25);
+}
+
+.btn-hire:hover {
+  background: linear-gradient(135deg, rgba(192,57,43,1), rgba(180,50,38,1));
+  box-shadow: 0 0 30px rgba(192,57,43,0.45);
+  transform: translateY(-1px);
+}
+
 .nav-pill {
   background: rgba(15, 15, 15, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
 }
+
 @keyframes lanyard-sway {
   0% { transform: rotate(-2deg) translateY(0px); }
   50% { transform: rotate(2deg) translateY(-8px); }
@@ -108,7 +124,6 @@ body::before {
   transform-origin: top center;
 }
 
-/* Tekstur Kulit Realistis */
 .leather-texture {
   background-image: url('https://www.transparenttextures.com/patterns/leather.png');
   background-blend-mode: multiply;

@@ -4,8 +4,15 @@ const nextConfig = {
     remotePatterns: [
       { protocol: 'https', hostname: 'lh3.googleusercontent.com' },
       { protocol: 'https', hostname: 'drive.google.com' },
-      { protocol: 'https', hostname: '**' }, // Mengizinkan semua domain logo tools
+      { protocol: 'https', hostname: '**' },
     ],
+    formats: ['image/avif', 'image/webp'],
+    minimumCacheTTL: 86400,
   },
-};
-export default nextConfig;
+  compress: true,
+  poweredByHeader: false,
+  experimental: {
+    optimizePackageImports: ['@supabase/supabase-js'],
+  },
+}
+export default nextConfig
