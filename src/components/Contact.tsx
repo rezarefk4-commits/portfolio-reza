@@ -51,7 +51,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="py-16 relative z-10">
+    <section id="contact" className="py-12 relative z-10">
       <div className="max-w-6xl mx-auto px-4 md:px-6">
 
         {/* Header */}

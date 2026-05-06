@@ -72,11 +72,11 @@ export default function Tools() {
   const cardRef  = useScrollReveal(150)
 
   return (
-    <section id="tools" className="py-20 relative z-10">
+    <section id="tools" className="py-14 relative z-10">
       <div className="max-w-6xl mx-auto px-6">
         <span className="badge mb-4 inline-block">Tools</span>
         <h2 ref={titleRef} className="text-3xl font-bold text-white mb-2 tracking-tight">Software & Stack</h2>
-        <p ref={descRef} className="text-gray-500 text-sm mb-10 max-w-xl">
+        <p ref={descRef} className="text-gray-500 text-sm mb-8 max-w-xl">
           Kumpulan perangkat lunak dan teknologi yang saya gunakan secara profesional untuk alur kerja Multimedia dan Data Science.
         </p>
 

@@ -128,3 +128,16 @@ body::before {
   background-image: url('https://www.transparenttextures.com/patterns/leather.png');
   background-blend-mode: multiply;
 }
+
+/* ── Mobile performance: kurangi blur & animasi berat ── */
+@media (max-width: 768px) {
+  .card,
+  [style*="backdrop-filter"],
+  [style*="backdropFilter"] {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  body::before {
+    display: none;
+  }
+}

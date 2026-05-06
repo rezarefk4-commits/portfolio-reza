@@ -11,9 +11,9 @@ export default function About() {
   const btnRef   = useScrollReveal(450)
 
   return (
-    <section className="py-20 relative z-10">
+    <section className="py-14 relative z-10">
       <div className="max-w-6xl mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
 
           {/* Kiri: ID Card 3D dengan lanyard */}
           <div ref={cardRef}>
